@@ -2,6 +2,16 @@
 
 - DBMS: MySQL / MariaDB
 
+## Database and User
+
+```sql
+CREATE DATABASE lxp;
+
+CREATE USER 'lxp'@'%' IDENTIFIED BY 'lxp';
+
+GRANT ALL PRIVILEGES ON lxp.* TO 'lxp'@'%';
+```
+
 ## Courses
 
 ```sql
