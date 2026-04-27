@@ -1,18 +1,20 @@
 package com.lxp.course.model;
 
+import java.time.LocalDateTime;
+
 public class Course {
     private final Long courseId;
-    private final String createdAt;
+    private final LocalDateTime createdAt;
 
     private String courseTitle;
     private String description;
-    private String updatedAt;
-    private String deletedAt;
+    private LocalDateTime updatedAt;
+    private LocalDateTime deletedAt;
     private Boolean isPublic;
     private Boolean isDeleted;
 
-    public Course(Long courseId, String courseTitle, String description, String createdAt,
-            String updatedAt, String deletedAt, Boolean isPublic, Boolean isDeleted) {
+    public Course(Long courseId, String courseTitle, String description, LocalDateTime createdAt,
+            LocalDateTime updatedAt, LocalDateTime deletedAt, Boolean isPublic, Boolean isDeleted) {
         this.courseId = courseId;
         this.courseTitle = courseTitle;
         this.description = description;
@@ -34,7 +36,7 @@ public class Course {
         return courseId;
     }
 
-    public String getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
@@ -54,19 +56,19 @@ public class Course {
         this.description = description;
     }
 
-    public String getUpdatedAt() {
+    public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(String updatedAt) {
+    public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
 
-    public String getDeletedAt() {
+    public LocalDateTime getDeletedAt() {
         return deletedAt;
     }
 
-    public void setDeletedAt(String deletedAt) {
+    public void setDeletedAt(LocalDateTime deletedAt) {
         this.deletedAt = deletedAt;
     }
 
