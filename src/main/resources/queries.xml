@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <properties>
-  <query key="test">
-    test
+  <query key="course.course.findAll">
+    SELECT * FROM courses;
+  </query>
+  <query key="course.course.findById">
+    SELECT * FROM courses WHERE course_id = ?;
   </query>
 </properties>
