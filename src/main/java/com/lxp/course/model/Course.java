@@ -4,10 +4,9 @@ import java.time.LocalDateTime;
 
 public class Course {
     private final Long courseId;
-    private final LocalDateTime createdAt;
-
     private String courseTitle;
     private String description;
+    private final LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime deletedAt;
     private Boolean isPublic;
@@ -36,10 +35,6 @@ public class Course {
         return courseId;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
     public String getCourseTitle() {
         return courseTitle;
     }
@@ -54,6 +49,10 @@ public class Course {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public LocalDateTime getUpdatedAt() {
