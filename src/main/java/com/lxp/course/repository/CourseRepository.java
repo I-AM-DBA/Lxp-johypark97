@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -44,11 +45,11 @@ public class CourseRepository {
         return courseList;
     }
 
-    public Optional<Course> findById(Long id) {
+    public Optional<Course> findById(Long courseId) {
         final String SQL = QueryUtil.getQuery("course.course.findById");
 
         try (PreparedStatement pstmt = connection.prepareStatement(SQL)) {
-            pstmt.setLong(1, id);
+            pstmt.setLong(1, courseId);
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (!rs.next()) {
@@ -66,6 +67,103 @@ public class CourseRepository {
 
                 return Optional.of(course);
             }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean isCourseExists(Long courseId) {
+        final String SQL = QueryUtil.getQuery("course.course.isCourseExists");
+
+        try (PreparedStatement pstmt = connection.prepareStatement(SQL)) {
+            pstmt.setLong(1, courseId);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (!rs.next()) {
+                    return false;
+                }
+
+                return rs.getBoolean(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Long insertCourse(Course course) {
+        final String SQL = QueryUtil.getQuery("course.course.insertCourse");
+
+        try (PreparedStatement pstmt = connection.prepareStatement(SQL,
+                Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setString(1, course.getCourseTitle());
+            pstmt.setString(2, course.getDescription());
+
+            int affectedRows = pstmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new SQLException("Creating course failed, no rows affected.");
+            }
+
+            try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
+                if (!generatedKeys.next()) {
+                    throw new SQLException("Creating course failed, no ID obtained.");
+                }
+
+                // return the created course ID
+                return generatedKeys.getLong(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Long updateCourse(Course course) {
+        final String SQL = QueryUtil.getQuery("course.course.updateCourse");
+
+        try (PreparedStatement pstmt = connection.prepareStatement(SQL)) {
+            pstmt.setString(1, course.getCourseTitle());
+            pstmt.setString(2, course.getDescription());
+            pstmt.setLong(3, course.getCourseId());
+
+            int affectedRows = pstmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new SQLException("Updating course failed, no rows affected.");
+            }
+
+            return course.getCourseId();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Long publishCourse(Long courseId) {
+        final String SQL = QueryUtil.getQuery("course.course.publishCourse");
+
+        try (PreparedStatement pstmt = connection.prepareStatement(SQL)) {
+            pstmt.setLong(1, courseId);
+
+            int affectedRows = pstmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new SQLException("Publishing course failed, no rows affected.");
+            }
+
+            return courseId;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Long deleteCourse(Long courseId) {
+        final String SQL = QueryUtil.getQuery("course.course.deleteCourse");
+
+        try (PreparedStatement pstmt = connection.prepareStatement(SQL)) {
+            pstmt.setLong(1, courseId);
+
+            int affectedRows = pstmt.executeUpdate();
+            if (affectedRows == 0) {
+                throw new SQLException("Deleting course failed, no rows affected.");
+            }
+
+            return courseId;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

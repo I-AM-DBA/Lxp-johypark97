@@ -7,10 +7,10 @@ public class Course {
     private String courseTitle;
     private String description;
     private final LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private LocalDateTime deletedAt;
-    private Boolean isPublic;
-    private Boolean isDeleted;
+    private final LocalDateTime updatedAt;
+    private final LocalDateTime deletedAt;
+    private final Boolean isPublic;
+    private final Boolean isDeleted;
 
     public Course(Long courseId, String courseTitle, String description, LocalDateTime createdAt,
             LocalDateTime updatedAt, LocalDateTime deletedAt, Boolean isPublic, Boolean isDeleted) {
@@ -22,13 +22,6 @@ public class Course {
         this.deletedAt = deletedAt;
         this.isPublic = isPublic;
         this.isDeleted = isDeleted;
-    }
-
-    public Course(String courseTitle) {
-        courseId = 0L;
-        createdAt = null;
-
-        this.courseTitle = courseTitle;
     }
 
     public Long getCourseId() {
@@ -59,32 +52,16 @@ public class Course {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
     public LocalDateTime getDeletedAt() {
         return deletedAt;
     }
 
-    public void setDeletedAt(LocalDateTime deletedAt) {
-        this.deletedAt = deletedAt;
-    }
-
-    public Boolean getPublic() {
+    public Boolean isPublic() {
         return isPublic;
     }
 
-    public void setPublic(Boolean aPublic) {
-        isPublic = aPublic;
-    }
-
-    public Boolean getDeleted() {
+    public Boolean isDeleted() {
         return isDeleted;
-    }
-
-    public void setDeleted(Boolean deleted) {
-        isDeleted = deleted;
     }
 
     @Override
