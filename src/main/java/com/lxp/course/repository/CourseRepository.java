@@ -1,5 +1,6 @@
 package com.lxp.course.repository;
 
+import com.lxp.course.exception.UpdatingManyRowsException;
 import com.lxp.course.model.Course;
 import com.lxp.utility.QueryUtil;
 import com.lxp.utility.ResultSetUtil;
@@ -99,8 +100,13 @@ public class CourseRepository {
             pstmt.setString(2, course.getDescription());
 
             int affectedRows = pstmt.executeUpdate();
-            if (affectedRows == 0) {
-                throw new SQLException("Creating course failed, no rows affected.");
+            if (affectedRows != 1) {
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Creating course failed, no rows affected.");
+                }
+
+                throw new UpdatingManyRowsException(
+                        "Unexpected number of rows affected when creating course: " + affectedRows);
             }
 
             try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
@@ -125,8 +131,13 @@ public class CourseRepository {
             pstmt.setLong(3, course.getCourseId());
 
             int affectedRows = pstmt.executeUpdate();
-            if (affectedRows == 0) {
-                throw new SQLException("Updating course failed, no rows affected.");
+            if (affectedRows != 1) {
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Updating course failed, no rows affected.");
+                }
+
+                throw new UpdatingManyRowsException(
+                        "Unexpected number of rows affected when updating course: " + affectedRows);
             }
 
             return course.getCourseId();
@@ -142,8 +153,14 @@ public class CourseRepository {
             pstmt.setLong(1, courseId);
 
             int affectedRows = pstmt.executeUpdate();
-            if (affectedRows == 0) {
-                throw new SQLException("Publishing course failed, no rows affected.");
+            if (affectedRows != 1) {
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Publishing course failed, no rows affected.");
+                }
+
+                throw new UpdatingManyRowsException(
+                        "Unexpected number of rows affected when publishing course: "
+                                + affectedRows);
             }
 
             return courseId;
@@ -159,8 +176,13 @@ public class CourseRepository {
             pstmt.setLong(1, courseId);
 
             int affectedRows = pstmt.executeUpdate();
-            if (affectedRows == 0) {
-                throw new SQLException("Deleting course failed, no rows affected.");
+            if (affectedRows != 1) {
+                if (affectedRows == 0) {
+                    throw new RuntimeException("Deleting course failed, no rows affected.");
+                }
+
+                throw new UpdatingManyRowsException(
+                        "Unexpected number of rows affected when deleting course: " + affectedRows);
             }
 
             return courseId;
