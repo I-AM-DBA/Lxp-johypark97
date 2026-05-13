@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<properties>
+  <query key="course.course.findAll">
+    SELECT * FROM courses;
+  </query>
+  <query key="course.course.findById">
+    SELECT * FROM courses WHERE course_id = ?;
+  </query>
+  <query key="course.course.isCourseExists">
+    SELECT EXISTS ( SELECT 1 FROM courses WHERE course_id = ? );
+  </query>
+  <query key="course.course.insertCourse">
+    INSERT INTO courses (course_title, description) VALUES (?, ?);
+  </query>
+  <query key="course.course.updateCourse">
+    UPDATE courses SET
+    course_title = ?,
+    description = ?,
+    updated_at = CURRENT_TIMESTAMP
+    WHERE course_id = ? AND is_deleted = false;
+  </query>
+  <query key="course.course.publishCourse">
+    UPDATE courses SET
+    is_public = true,
+    updated_at = CURRENT_TIMESTAMP
+    WHERE course_id = ? AND is_deleted = false;
+  </query>
+  <query key="course.course.deleteCourse">
+    UPDATE courses SET
+    is_deleted = true,
+    deleted_at = CURRENT_TIMESTAMP
+    WHERE course_id = ?;
+  </query>
+</properties>

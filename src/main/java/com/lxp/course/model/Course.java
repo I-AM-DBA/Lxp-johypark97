@@ -1,18 +1,19 @@
 package com.lxp.course.model;
 
+import java.time.LocalDateTime;
+
 public class Course {
     private final Long courseId;
-    private final String createdAt;
-
     private String courseTitle;
     private String description;
-    private String updatedAt;
-    private String deletedAt;
-    private Boolean isPublic;
-    private Boolean isDeleted;
+    private final LocalDateTime createdAt;
+    private final LocalDateTime updatedAt;
+    private final LocalDateTime deletedAt;
+    private final Boolean isPublic;
+    private final Boolean isDeleted;
 
-    public Course(Long courseId, String courseTitle, String description, String createdAt,
-            String updatedAt, String deletedAt, Boolean isPublic, Boolean isDeleted) {
+    public Course(Long courseId, String courseTitle, String description, LocalDateTime createdAt,
+            LocalDateTime updatedAt, LocalDateTime deletedAt, Boolean isPublic, Boolean isDeleted) {
         this.courseId = courseId;
         this.courseTitle = courseTitle;
         this.description = description;
@@ -23,19 +24,8 @@ public class Course {
         this.isDeleted = isDeleted;
     }
 
-    public Course(String courseTitle) {
-        courseId = 0L;
-        createdAt = null;
-
-        this.courseTitle = courseTitle;
-    }
-
     public Long getCourseId() {
         return courseId;
-    }
-
-    public String getCreatedAt() {
-        return createdAt;
     }
 
     public String getCourseTitle() {
@@ -54,36 +44,24 @@ public class Course {
         this.description = description;
     }
 
-    public String getUpdatedAt() {
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
-    public String getDeletedAt() {
+    public LocalDateTime getDeletedAt() {
         return deletedAt;
     }
 
-    public void setDeletedAt(String deletedAt) {
-        this.deletedAt = deletedAt;
-    }
-
-    public Boolean getPublic() {
+    public Boolean isPublic() {
         return isPublic;
     }
 
-    public void setPublic(Boolean aPublic) {
-        isPublic = aPublic;
-    }
-
-    public Boolean getDeleted() {
+    public Boolean isDeleted() {
         return isDeleted;
-    }
-
-    public void setDeleted(Boolean deleted) {
-        isDeleted = deleted;
     }
 
     @Override
